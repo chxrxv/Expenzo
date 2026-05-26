@@ -1,0 +1,167 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --surface-0: #020817;
+  --surface-1: #0f172a;
+  --surface-2: #1e293b;
+  --surface-3: #334155;
+  --brand: #22c55e;
+  --brand-dim: rgba(34, 197, 94, 0.15);
+}
+
+.light {
+  --surface-0: #f8fafc;
+  --surface-1: #ffffff;
+  --surface-2: #f1f5f9;
+  --surface-3: #e2e8f0;
+}
+
+@layer base {
+  * { box-sizing: border-box; }
+  
+  html { scroll-behavior: smooth; }
+  
+  body {
+    background: var(--surface-0);
+    color: #f1f5f9;
+    overflow-x: hidden;
+  }
+
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: rgba(71, 85, 105, 0.5); border-radius: 3px; }
+  ::-webkit-scrollbar-thumb:hover { background: rgba(100, 116, 139, 0.8); }
+}
+
+@layer components {
+  /* Glassmorphism card */
+  .glass-card {
+    @apply relative rounded-2xl border border-white/5 bg-white/[0.04] backdrop-blur-xl;
+    box-shadow: 
+      0 0 0 1px rgba(255,255,255,0.05),
+      0 20px 40px rgba(0,0,0,0.4),
+      inset 0 1px 0 rgba(255,255,255,0.08);
+  }
+  
+  .glass-card-hover {
+    @apply glass-card transition-all duration-300 hover:bg-white/[0.07] hover:border-white/10 hover:-translate-y-0.5;
+  }
+
+  /* Gradient orbs for background effect */
+  .orb {
+    @apply absolute rounded-full blur-3xl opacity-20 pointer-events-none;
+  }
+
+  /* Brand button */
+  .btn-brand {
+    @apply relative inline-flex items-center justify-center gap-2 rounded-xl px-5 py-2.5 font-semibold text-sm
+           bg-emerald-500 text-slate-950 hover:bg-emerald-400 active:scale-95
+           transition-all duration-200 shadow-lg shadow-emerald-500/25;
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-medium
+           text-slate-300 hover:bg-white/8 hover:text-slate-100
+           transition-all duration-200 border border-transparent hover:border-white/10;
+  }
+  
+  .btn-danger {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-medium
+           text-red-400 hover:bg-red-500/10 border border-red-500/20 hover:border-red-500/40
+           transition-all duration-200;
+  }
+
+  /* Form input */
+  .input-field {
+    @apply w-full rounded-xl border border-white/10 bg-white/[0.04] px-4 py-3 text-sm text-slate-100
+           placeholder:text-slate-500 outline-none ring-0
+           focus:border-emerald-500/50 focus:bg-white/[0.07] focus:ring-2 focus:ring-emerald-500/20
+           transition-all duration-200 backdrop-blur-sm;
+  }
+
+  .label {
+    @apply block text-xs font-semibold tracking-wider text-slate-400 uppercase mb-1.5;
+  }
+
+  /* Badge */
+  .badge {
+    @apply inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-semibold;
+  }
+
+  /* Nav item */
+  .nav-item {
+    @apply flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-slate-400
+           hover:text-slate-100 hover:bg-white/[0.06] transition-all duration-200 cursor-pointer;
+  }
+
+  .nav-item-active {
+    @apply nav-item text-emerald-400 bg-emerald-500/10 border border-emerald-500/20;
+  }
+
+  /* Stat card */
+  .stat-number {
+    @apply text-2xl font-bold tracking-tight text-slate-100;
+  }
+  
+  /* Gradient text */
+  .gradient-text {
+    @apply bg-gradient-to-r from-emerald-400 to-teal-400 bg-clip-text text-transparent;
+  }
+
+  /* Section header */
+  .section-title {
+    @apply text-lg font-bold text-slate-100 tracking-tight;
+  }
+
+  /* Divider */
+  .divider {
+    @apply border-t border-white/[0.06];
+  }
+
+  /* Skeleton loader */
+  .skeleton {
+    @apply animate-pulse rounded-lg bg-white/[0.06];
+  }
+}
+
+@layer utilities {
+  .bg-white\/8 { background-color: rgba(255,255,255,0.08); }
+  
+  /* Noise texture overlay for depth */
+  .noise::before {
+    content: '';
+    @apply absolute inset-0 rounded-[inherit] opacity-[0.03] pointer-events-none;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  }
+
+  /* Glow on focus */
+  .glow-emerald { box-shadow: 0 0 24px rgba(34, 197, 94, 0.2); }
+
+  /* Stagger animation delays */
+  .stagger-1 { animation-delay: 0.05s; }
+  .stagger-2 { animation-delay: 0.1s; }
+  .stagger-3 { animation-delay: 0.15s; }
+  .stagger-4 { animation-delay: 0.2s; }
+  .stagger-5 { animation-delay: 0.25s; }
+}
+
+/* Recharts custom styles */
+.recharts-tooltip-wrapper .recharts-default-tooltip {
+  background: rgba(15, 23, 42, 0.95) !important;
+  border: 1px solid rgba(71, 85, 105, 0.5) !important;
+  border-radius: 12px !important;
+  backdrop-filter: blur(16px);
+}
+
+.recharts-cartesian-grid line { stroke: rgba(71, 85, 105, 0.2) !important; }
+
+/* Custom select */
+select.input-field option {
+  background: #1e293b;
+  color: #f1f5f9;
+}
+
+/* Transition page */
+.page-enter { animation: slideUp 0.4s ease-out both; }
